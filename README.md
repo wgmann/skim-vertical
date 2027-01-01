@@ -6,7 +6,7 @@ A personal macOS build of [Skim](https://skim-app.sourceforge.io/) with a side-b
 
 - **main** contains the customized app. Start feature branches here and merge each separately after testing.
 - **upstream** contains only imported Skim source. The initial import is tagged **upstream-r16480**.
-- **vertical-split** records the September 2026 version before the zoom and paging changes.
+- The **vertical-split-v1** tag records the September 2026 version before the zoom and paging changes.
 
 ## Build and install
 
