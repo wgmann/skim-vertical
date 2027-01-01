@@ -62,6 +62,8 @@ NS_ASSUME_NONNULL_BEGIN
 - (IBAction)toggleDisplaysAsBook:(nullable id)sender;
 - (IBAction)toggleDisplayPageBreaks:(nullable id)sender;
 - (IBAction)changeDisplayBox:(nullable id)sender;
+- (PDFView *)focusedPDFView;
+
 - (IBAction)doGoToNextPage:(nullable id)sender;
 - (IBAction)doGoToPreviousPage:(nullable id)sender;
 - (IBAction)doGoToFirstPage:(nullable id)sender;

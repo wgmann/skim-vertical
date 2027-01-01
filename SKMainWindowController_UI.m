@@ -1809,17 +1809,17 @@
     } else if (action == @selector(markPage:)) {
         return [[self pdfDocument] isLocked] == NO;
     } else if (action == @selector(doZoomIn:)) {
-        return [self interactionMode] != SKPresentationMode && [self hasOverview] == NO && [pdfView canZoomIn];
+        return [self interactionMode] != SKPresentationMode && [self hasOverview] == NO && [[self focusedPDFView] canZoomIn];
     } else if (action == @selector(doZoomOut:)) {
-        return [self interactionMode] != SKPresentationMode && [self hasOverview] == NO && [pdfView canZoomOut];
+        return [self interactionMode] != SKPresentationMode && [self hasOverview] == NO && [[self focusedPDFView] canZoomOut];
     } else if (action == @selector(doZoomToActualSize:)) {
-        return [[self pdfDocument] isLocked] == NO && ([self interactionMode] == SKPresentationMode ? [presentationView autoScales] : ([pdfView autoScales] || fabs([pdfView scaleFactor] - 1.0) > 0.0));
+        return [[self pdfDocument] isLocked] == NO && ([self interactionMode] == SKPresentationMode ? [presentationView autoScales] : ([[self focusedPDFView] autoScales] || fabs([[self focusedPDFView] scaleFactor] - 1.0) > 0.0));
     } else if (action == @selector(doZoomToPhysicalSize:)) {
-        return [self interactionMode] != SKPresentationMode && [self hasOverview] == NO && [[self pdfDocument] isLocked] == NO && ([pdfView autoScales] || fabs([pdfView physicalScaleFactor] - 1.0 ) > 0.001);
+        return [self interactionMode] != SKPresentationMode && [self hasOverview] == NO && [[self pdfDocument] isLocked] == NO && ([[self focusedPDFView] autoScales] || fabs([[self focusedPDFView] physicalScaleFactor] - 1.0 ) > 0.001);
     } else if (action == @selector(doZoomToSelection:)) {
         return [self interactionMode] != SKPresentationMode && [self hasOverview] == NO && [[self pdfDocument] isLocked] == NO && (NSIsEmptyRect([pdfView selectToolRect]) == NO || [pdfView toolMode] != SKToolModeSelect);
     } else if (action == @selector(doZoomToFit:)) {
-        return [self interactionMode] != SKPresentationMode && [self hasOverview] == NO && [[self pdfDocument] isLocked] == NO && [pdfView autoScales] == NO;
+        return [self interactionMode] != SKPresentationMode && [self hasOverview] == NO && [[self pdfDocument] isLocked] == NO && [[self focusedPDFView] autoScales] == NO;
     } else if (action == @selector(alternateZoomToFit:)) {
         PDFDisplayMode displayMode = [pdfView extendedDisplayMode];
         if ((displayMode & kPDFDisplaySinglePageContinuous) != 0) {
