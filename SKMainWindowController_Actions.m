@@ -353,14 +353,14 @@
     if ([self interactionMode] == SKPresentationMode)
         [presentationView goToNextPage:sender];
     else
-        [pdfView goToNextPage:sender];
+        [[self focusedPDFView] goToNextPage:sender];
 }
 
 - (IBAction)doGoToPreviousPage:(id)sender {
     if ([self interactionMode] == SKPresentationMode)
         [presentationView goToPreviousPage:sender];
     else
-        [pdfView goToPreviousPage:sender];
+        [[self focusedPDFView] goToPreviousPage:sender];
 }
 
 

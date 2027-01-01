@@ -1785,9 +1785,9 @@
     } else if (action == @selector(delete:) || action == @selector(copy:) || action == @selector(cut:) || action == @selector(paste:) || action == @selector(alternatePaste:) || action == @selector(pasteAsPlainText:) || action == @selector(deselectAll:) || action == @selector(changeAnnotationMode:) || action == @selector(changeToolMode:)) {
         return [self hasOverview] == NO && [pdfView validateMenuItem:menuItem];
     } else if (action == @selector(doGoToNextPage:)) {
-        return [pdfView canGoToNextPage];
+        return [[self focusedPDFView] canGoToNextPage];
     } else if (action == @selector(doGoToPreviousPage:) ) {
-        return [pdfView canGoToPreviousPage];
+        return [[self focusedPDFView] canGoToPreviousPage];
     } else if (action == @selector(doGoToFirstPage:)) {
         return [pdfView canGoToFirstPage];
     } else if (action == @selector(doGoToLastPage:)) {
