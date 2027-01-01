@@ -343,18 +343,24 @@
     [pdfView setDisplayBoxAndRewind:[sender tag]];
 }
 
+- (PDFView *)focusedPDFView {
+    if (secondaryPdfView && [[self window] firstResponderIsDescendantOf:secondaryPdfView])
+        return secondaryPdfView;
+    return pdfView;
+}
+
 - (IBAction)doGoToNextPage:(id)sender {
     if ([self interactionMode] == SKPresentationMode)
         [presentationView goToNextPage:sender];
     else
-        [pdfView goToNextPage:sender];
+        [[self focusedPDFView] goToNextPage:sender];
 }
 
 - (IBAction)doGoToPreviousPage:(id)sender {
     if ([self interactionMode] == SKPresentationMode)
         [presentationView goToPreviousPage:sender];
     else
-        [pdfView goToPreviousPage:sender];
+        [[self focusedPDFView] goToPreviousPage:sender];
 }
 
 
