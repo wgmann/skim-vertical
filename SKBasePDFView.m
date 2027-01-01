@@ -466,6 +466,25 @@ static inline NSArray *defaultKeysToObserve() {
 
 - (void)keyDown:(NSEvent *)event {
     unichar ch = [event firstCharacter];
+    if ((ch == NSLeftArrowFunctionKey || ch == NSRightArrowFunctionKey) &&
+        ([event deviceIndependentModifierFlags] & (NSEventModifierFlagShift | NSEventModifierFlagControl |
+                                                   NSEventModifierFlagOption | NSEventModifierFlagCommand)) == 0) {
+        NSScrollView *scrollView = [self embeddedScrollView];
+        NSClipView *clipView = [scrollView contentView];
+        // PDFKit adds the top inset to y on both horizontal arrows.
+        // Pan from the clip origin, converting the line increment to document units.
+        if ([clipView contentInsets].top != 0.0) {
+            NSPoint origin = [clipView bounds].origin;
+            CGFloat step = [scrollView horizontalLineScroll] / [self scaleFactor];
+            origin.x += ch == NSLeftArrowFunctionKey ? -step : step;
+            NSRect proposed = [clipView bounds];
+            proposed.origin.x = origin.x;
+            origin.x = [clipView constrainBoundsRect:proposed].origin.x;
+            [clipView scrollToPoint:origin];
+            [scrollView reflectScrolledClipView:clipView];
+            return;
+        }
+    }
     if (ch == NSPageDownFunctionKey || ch == NSDownArrowFunctionKey)
         keyDirection = 1;
     else if (ch == NSPageUpFunctionKey || ch == NSUpArrowFunctionKey)
