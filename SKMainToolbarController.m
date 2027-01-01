@@ -1185,17 +1185,17 @@ static char SKDefaultsObservationContext;
 }
 
 - (IBAction)zoomActualPhysical:(id)sender {
-    ([NSEvent modifierFlags] & NSEventModifierFlagOption) ? [mainController.pdfView setPhysicalScaleFactor:1.0] : [mainController.pdfView setScaleFactor:1.0];
+    ([NSEvent modifierFlags] & NSEventModifierFlagOption) ? [[mainController focusedPDFView] setPhysicalScaleFactor:1.0] : [[mainController focusedPDFView] setScaleFactor:1.0];
 }
 
 - (IBAction)zoomInActualOut:(id)sender {
     NSInteger tag = [sender selectedTag];
     if (tag == -1)
-        [mainController.pdfView zoomOut:sender];
+        [[mainController focusedPDFView] zoomOut:sender];
     else if (tag == 0)
-        ([NSEvent modifierFlags] & NSEventModifierFlagOption) ? [mainController.pdfView setPhysicalScaleFactor:1.0] : [mainController.pdfView setScaleFactor:1.0];
+        ([NSEvent modifierFlags] & NSEventModifierFlagOption) ? [[mainController focusedPDFView] setPhysicalScaleFactor:1.0] : [[mainController focusedPDFView] setScaleFactor:1.0];
     else if (tag == 1)
-        [mainController.pdfView zoomIn:sender];
+        [[mainController focusedPDFView] zoomIn:sender];
 }
 
 - (IBAction)zoomToFit:(id)sender {

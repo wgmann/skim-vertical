@@ -343,6 +343,12 @@
     [pdfView setDisplayBoxAndRewind:[sender tag]];
 }
 
+- (PDFView *)focusedPDFView {
+    if (secondaryPdfView && [[self window] firstResponderIsDescendantOf:secondaryPdfView])
+        return secondaryPdfView;
+    return pdfView;
+}
+
 - (IBAction)doGoToNextPage:(id)sender {
     if ([self interactionMode] == SKPresentationMode)
         [presentationView goToNextPage:sender];
@@ -433,22 +439,22 @@
 }
 
 - (IBAction)doZoomIn:(id)sender {
-    [pdfView zoomIn:sender];
+    [[self focusedPDFView] zoomIn:sender];
 }
 
 - (IBAction)doZoomOut:(id)sender {
-    [pdfView zoomOut:sender];
+    [[self focusedPDFView] zoomOut:sender];
 }
 
 - (IBAction)doZoomToPhysicalSize:(id)sender {
-    [pdfView setPhysicalScaleFactor:1.0];
+    [[self focusedPDFView] setPhysicalScaleFactor:1.0];
 }
 
 - (IBAction)doZoomToActualSize:(id)sender {
     if ([self interactionMode] == SKPresentationMode)
         [presentationView setAutoScales:NO];
     else
-        [pdfView setScaleFactor:1.0];
+        [[self focusedPDFView] setScaleFactor:1.0];
 }
 
 - (IBAction)doZoomToSelection:(id)sender {
@@ -464,8 +470,8 @@
 }
 
 - (IBAction)doZoomToFit:(id)sender {
-    [pdfView setAutoScales:YES];
-    [pdfView setAutoScales:NO];
+    [[self focusedPDFView] setAutoScales:YES];
+    [[self focusedPDFView] setAutoScales:NO];
 }
 
 - (IBAction)alternateZoomToFit:(id)sender {
@@ -1135,7 +1141,7 @@
             [secondaryPdfView setBackgroundColor:[pdfView backgroundColor]];
             [secondaryPdfView setDisplaysPageBreaks:[pdfView displaysPageBreaks]];
             [secondaryPdfView setInterpolationQuality:[[NSUserDefaults standardUserDefaults] integerForKey:SKInterpolationQualityKey]];
-            [secondaryPdfView setSynchronizeZoom:YES];
+            [secondaryPdfView setScaleFactor:[pdfView scaleFactor]];
             [secondaryPdfView setDocument:[pdfView document]];
             point.y += fixedAtBottom ? -250.0 : 250.0 + [[pdfSplitViewController splitView] dividerThickness];
             page = [pdfView pageForPoint:point nearest:YES];
